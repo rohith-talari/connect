@@ -533,7 +533,7 @@ export function AiStudioClient() {
                       : "bg-amber-500/15 text-amber-700 dark:text-amber-400"
                   }`}
                 >
-                  {aiMode === "gemini" ? "Gemini 2.5 Flash Live" : "Demo Mode"}
+                  {aiMode === "gemini" ? "Gemini AI Live" : "Demo Mode"}
                 </span>
               )}
             </div>
