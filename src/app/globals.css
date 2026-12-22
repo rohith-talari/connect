@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #161c22;
+  --surface: rgba(22, 28, 34, 0.82);
+  --surface-alt: rgba(15, 20, 25, 0.78);
+  --muted: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.15);
+  --fg: #ffffff;
+  --fg-muted: #cbd5e1;
+  --teal: #21b2a6;
+  --royal: #4169e1;
+  --purple: #505393;
+}
+
+@font-face {
+  font-family: "MinecraftPixel";
+  src: url("/fonts/silkscreen-2.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MinecraftPixel";
+  src: url("/fonts/silkscreen-4.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #2e3842;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-minecraft,
+.font-minecraft * {
+  font-family: "MinecraftPixel", monospace;
+}
+
+.font-times,
+.font-times * {
+  font-family: "Times New Roman", Times, serif !important;
+  letter-spacing: normal;
+}
+
+/* Exact k0m1d3v fixed Minecraft banner background */
+.k0m1-landing-bg {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.58)),
+    url("/k0m1/banner.jpg");
+  background-attachment: fixed;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Pop-up & hover elevation matching Spectral/k0m1d3v feel */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pop-card {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+.pop-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #1d242a;
+}
+::-webkit-scrollbar-thumb {
+  background: #21b2a6;
+}
